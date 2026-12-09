@@ -2,7 +2,7 @@
 
 Build JVM application container images with a local Kotlin Toolchain plugin and Jib Core. `jibTar` writes a Docker-compatible image tar and its digest. `jibPublish` explicitly publishes that tar to a registry. Neither command needs a Docker daemon.
 
-Pinned and tested with **Kotlin Toolchain 0.13.0** and **Jib Core 0.28.2**. Apache-2.0 licensed. This is an independent integration, not an official JetBrains or Google plugin.
+Pinned and tested with **Kotlin Toolchain 0.14.1** and **Jib Core 0.28.2**. Apache-2.0 licensed. This is an independent integration, not an official JetBrains or Google plugin.
 
 ## Try it
 
@@ -92,7 +92,7 @@ This builds the tar if needed, then pushes it to the configured `image` using HT
 - Public registry base images are supported. Private base-image credentials and Docker credential helpers are not configured by this first version.
 - `scratch` is an artifact test fixture; use a compatible JRE base for executable applications. Cross-building architecture-specific native dependencies is the consumer's responsibility.
 - The tar is Docker archive format. Registry upload is through Jib Core. Publication is an explicit external side effect; a successful local tar build does not verify registry permissions.
-- Toolchain 0.13.0 local plugins cannot be distributed as Maven plugins. Vendor this source module and track updates in your repository. Review upstream dependency releases and run the checks below before updating pins.
+- Toolchain 0.14.1 local plugins cannot be distributed as Maven plugins. Vendor this source module and track updates in your repository. Review upstream dependency releases and run the checks below before updating pins.
 
 ## Validation
 
@@ -100,7 +100,7 @@ This builds the tar if needed, then pushes it to the configured `image` using HT
 
 The CI workflow runs those checks on Linux and macOS. Publication behavior is validated before networking; registry uploads and running a JRE-based image require separate integration infrastructure.
 
-Upstream references: [Kotlin Toolchain 0.13.0](https://github.com/JetBrains/kotlin-toolchain/tree/v0.13.0), [Jib Core API and design](https://github.com/GoogleContainerTools/jib/tree/v0.28.2-core/jib-core), [Jib Core 0.28.2 release](https://github.com/GoogleContainerTools/jib/releases/tag/v0.28.2-core).
+Upstream references: [Kotlin Toolchain 0.14.1](https://github.com/JetBrains/kotlin-toolchain/tree/v0.14.1), [Jib Core API and design](https://github.com/GoogleContainerTools/jib/tree/v0.28.2-core/jib-core), [Jib Core 0.28.2 release](https://github.com/GoogleContainerTools/jib/releases/tag/v0.28.2-core).
 
 ## Real-project trial: Kotgent (2026-10-05)
 
