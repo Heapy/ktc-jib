@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
       - uses: Heapy/setup-ktc@52e4da5405a2dc056dd0c42ac86390c797d12f5d # v1.0.1
         with:
-          version: 0.13.0
+          version: 0.14.1
       - name: Test plugin
         run: ./kotlin test -m jib
       - name: Build offline fixture image
