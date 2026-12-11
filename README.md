@@ -2,7 +2,7 @@
 
 Build JVM application container images with a local Kotlin Toolchain plugin and Jib Core. `jibTar` writes a Docker-compatible image tar and its digest. `jibPublish` explicitly publishes that tar to a registry. Neither command needs a Docker daemon.
 
-Pinned and tested with **Kotlin Toolchain 0.14.1** and **Jib Core 0.28.2**. Apache-2.0 licensed. This is an independent integration, not an official JetBrains or Google plugin.
+Pinned and tested with **Kotlin Toolchain 0.15.0** and **Jib Core 0.28.2**. Apache-2.0 licensed. This is an independent integration, not an official JetBrains or Google plugin.
 
 ## Try it
 
@@ -18,17 +18,17 @@ The CLI prints the image tar location under `build/tasks/`. With a JRE base, loa
 
 ## Install into another project
 
-From your consumer project, use the [ktc-plugins installer](https://github.com/Heapy/ktc-plugins):
+From your consumer project, use [ktc-plugins](https://github.com/Heapy/ktc-plugins) 0.4.0 or later.
 
 ```sh
-./ktc-plugins add Heapy/ktc-jib --branch main --enable-in app
+./ktc-plugins add Heapy/ktc-jib --tag v0.1.2 --enable-in app
 ```
 
 Replace `app` with your consumer module path. The root [`ktc-plugin.yaml`](ktc-plugin.yaml)
 declares selector `jib`, module `plugins/jib`, and `LICENSE`; the installer registers
 and enables the plugin automatically. Commit the generated manifest, lockfile, and vendored
 sources. The lockfile pins the resolved commit; use `--commit <full-40-character-SHA>`
-instead of `--branch main` to select a specific revision.
+instead of `--tag v0.1.2` to select a specific revision.
 
 For manual installation:
 
@@ -92,7 +92,7 @@ This builds the tar if needed, then pushes it to the configured `image` using HT
 - Public registry base images are supported. Private base-image credentials and Docker credential helpers are not configured by this first version.
 - `scratch` is an artifact test fixture; use a compatible JRE base for executable applications. Cross-building architecture-specific native dependencies is the consumer's responsibility.
 - The tar is Docker archive format. Registry upload is through Jib Core. Publication is an explicit external side effect; a successful local tar build does not verify registry permissions.
-- Toolchain 0.14.1 local plugins cannot be distributed as Maven plugins. Vendor this source module and track updates in your repository. Review upstream dependency releases and run the checks below before updating pins.
+- Toolchain 0.15.0 local plugins cannot be distributed as Maven plugins. Vendor this source module and track updates in your repository. Review upstream dependency releases and run the checks below before updating pins.
 
 ## Validation
 
@@ -100,7 +100,7 @@ This builds the tar if needed, then pushes it to the configured `image` using HT
 
 The CI workflow runs those checks on Linux and macOS. Publication behavior is validated before networking; registry uploads and running a JRE-based image require separate integration infrastructure.
 
-Upstream references: [Kotlin Toolchain 0.14.1](https://github.com/JetBrains/kotlin-toolchain/tree/v0.14.1), [Jib Core API and design](https://github.com/GoogleContainerTools/jib/tree/v0.28.2-core/jib-core), [Jib Core 0.28.2 release](https://github.com/GoogleContainerTools/jib/releases/tag/v0.28.2-core).
+Upstream references: [Kotlin Toolchain 0.15.0](https://github.com/JetBrains/kotlin-toolchain/tree/v0.15.0), [Jib Core API and design](https://github.com/GoogleContainerTools/jib/tree/v0.28.2-core/jib-core), [Jib Core 0.28.2 release](https://github.com/GoogleContainerTools/jib/releases/tag/v0.28.2-core).
 
 ## Real-project trial: Kotgent (2026-10-05)
 

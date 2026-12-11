@@ -4,4 +4,5 @@ schemaVersion: 1
 plugins:
   jib:
     module: plugins/jib
+    testedKtcVersions: ["0.14.1", "0.15.0"]
     licenseFiles: [LICENSE]
